@@ -23,6 +23,7 @@ type GameState struct {
 	CompletedRooms     []string
 	EventDescription   string
 	EventChoices       []dungeon.Option
+	Reward             dungeon.Reward
 }
 
 // Define a custom type for context keys

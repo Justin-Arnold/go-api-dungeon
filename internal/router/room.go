@@ -6,13 +6,14 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/Justin-Arnold/go-api-dungeon/internal/dungeon"
 	"github.com/Justin-Arnold/go-api-dungeon/internal/session"
 )
 
 func HandleRoom(w http.ResponseWriter, r *http.Request) {
 
-	state, errror := session.GetGameState(r)
-	if errror != nil {
+	state, error := session.GetGameState(r)
+	if error != nil {
 		http.Error(w, "Game state not found", http.StatusInternalServerError)
 		return
 	}
@@ -27,6 +28,12 @@ func HandleRoom(w http.ResponseWriter, r *http.Request) {
 		EventChoices:           getEventChoices(state),
 		EnemyImageURL:          getEnemyImageURL(state),
 		EnemyHealthInlineStyle: template.CSS(getHealthBarInlineStyle(state)),
+	}
+
+	//if there is a reward on the state, add it to the template data, then clear it
+	if !isRewardEmpty(state.Reward) {
+		data.Reward = state.Reward
+		state.Reward = dungeon.Reward{}
 	}
 
 	RenderTemplate(w, "room", data)
@@ -55,4 +62,10 @@ func getEventChoices(state session.GameState) []string {
 		choices[i] = choice.Text
 	}
 	return choices
+}
+
+func isRewardEmpty(reward dungeon.Reward) bool {
+	return reward.Gold == 0 &&
+		reward.Experience == 0 &&
+		len(reward.StatEffects) == 0
 }

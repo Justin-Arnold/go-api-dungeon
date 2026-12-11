@@ -60,7 +60,7 @@ func CreateDungeon() *Dungeon {
 				{
 					Text: "Heads",
 					Reward: Reward{
-						Gold:       0,
+						Gold:       1,
 						Experience: 0,
 						StatEffects: []StatEffect{
 							{
@@ -76,7 +76,7 @@ func CreateDungeon() *Dungeon {
 				{
 					Text: "Tails",
 					Reward: Reward{
-						Gold:       0,
+						Gold:       1,
 						Experience: 0,
 						StatEffects: []StatEffect{
 							{

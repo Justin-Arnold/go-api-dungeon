@@ -26,6 +26,7 @@ type TemplateData struct {
 	EventType              string
 	EventText              string
 	EventChoices           []string
+	Reward                 dungeon.Reward
 	// Add fields as needed
 }
 
@@ -37,6 +38,9 @@ func Init() {
 		middleware.RequireGameState,
 		middleware.RequireCharacterName,
 		middleware.RequireValidClass,
+	))
+	http.HandleFunc("/choose/", middleware.Register(HandleChoose,
+		middleware.RequireGameState,
 	))
 	http.HandleFunc("/move/", middleware.Register(HandleMove,
 		middleware.RequireGameState,

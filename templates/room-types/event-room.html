@@ -13,7 +13,18 @@
 </p>
 
 <!-- if event type is Choice, give options test -->
-{{if eq .EventType "Choice"}}
+{{if not (eq .Reward.Gold 0)}}
+<div id="reward">
+    <p>Congratulations! You received:</p>
+    <ul>
+        <li><strong>Gold:</strong> {{.Reward.Gold}}</li>
+        <li><strong>Experience:</strong> {{.Reward.Experience}}</li>
+        <li>
+            <strong>{{.Reward.StatEffects[0].Name}}:</strong> {{.Reward.StatEffects[0]..Description}}
+        </li>
+    </ul>
+</div>
+{{else}}
 <div id="choice-options">
     <p>What do you want to do?</p>
     <ul>
@@ -26,5 +37,6 @@
         {{end}}
     </ul>
 </div>
+{{end}}
 {{end}}
 {{end}}
